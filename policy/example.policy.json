@@ -1,0 +1,304 @@
+{
+    "schema_version":  "1.1.0",
+    "policy_id":  "alfons.public.catalog.example",
+    "policy_version":  "1.0.0",
+    "source":  {
+                   "path":  "EXAMPLE_SOUL.md",
+                   "path_kind":  "relative",
+                   "version":  "1",
+                   "sha256":  "76e9c85e97c97df9cf93e3c2c797bcc602f84750cbb7bf294d6bb9f2e1a550fb",
+                   "bytes":  152,
+                   "line_count":  3,
+                   "encoding":  "utf-8",
+                   "newline":  "lf",
+                   "final_newline":  true,
+                   "line_numbering":  "one-based"
+               },
+    "role_registry":  {
+                          "schema_version":  "1.1.0",
+                          "version":  "1.0.0",
+                          "aliases":  {
+                                          "inspector":  "reviewer"
+                                      },
+                          "route_aliases":  {
+                                                "catalog_job":  "worker"
+                                            },
+                          "child_roles":  [
+                                              "reviewer",
+                                              "worker"
+                                          ],
+                          "execution_roles":  [
+                                                  "worker"
+                                              ],
+                          "selection_field":  "objective",
+                          "compatible_contract_digests":  [
+
+                                                          ]
+                      },
+    "roles":  {
+                  "reviewer":  {
+                                   "description":  "Review catalog entries.",
+                                   "priority":  1,
+                                   "runtime_hook":  "example_pre_tool",
+                                   "requirements":  [
+                                                        "Stay within the example catalog."
+                                                    ],
+                                   "objective":  "Review catalog entries.",
+                                   "failure_stop_retry":  "Stop when evidence is unavailable.",
+                                   "prompt":  "examples/reviewer.md",
+                                   "scope":  [
+                                                 "Synthetic catalog"
+                                             ],
+                                   "non_goals":  [
+                                                     "External execution"
+                                                 ],
+                                   "procedure":  [
+                                                     "Inspect the supplied example."
+                                                 ],
+                                   "output_evidence":  [
+                                                           "A concise result."
+                                                       ],
+                                   "tool_permissions":  {
+                                                            "allow":  [
+                                                                          "read_entry"
+                                                                      ],
+                                                            "deny":  [
+                                                                         "write_entry"
+                                                                     ],
+                                                            "enforcement":  "Host checks names before dispatch."
+                                                        },
+                                   "runtime_tool_permissions":  {
+                                                                    "allow":  [
+                                                                                  "read_entry"
+                                                                              ],
+                                                                    "deny":  [
+                                                                                 "write_entry"
+                                                                             ],
+                                                                    "allow_from_capabilities":  true,
+                                                                    "host_authority":  "reviewer_read_only"
+                                                                },
+                                   "qualification":  {
+                                                         "role":  "reviewer",
+                                                         "independent":  true,
+                                                         "source":  "synthetic fixture",
+                                                         "route":  "offline example"
+                                                     },
+                                   "enforcement":  {
+                                                       "mode":  "must",
+                                                       "hook":  "example_pre_tool",
+                                                       "on_violation":  "deny"
+                                                   },
+                                   "test":  {
+                                                "id":  "example.reviewer",
+                                                "assertion":  "Respect the host tool set.",
+                                                "evidence":  "Offline assertion."
+                                            }
+                               },
+                  "worker":  {
+                                 "description":  "Prepare catalog check results.",
+                                 "priority":  1,
+                                 "runtime_hook":  "example_pre_tool",
+                                 "requirements":  [
+                                                      "Stay within the example catalog."
+                                                  ],
+                                 "objective":  "Prepare catalog check results.",
+                                 "failure_stop_retry":  "Stop when evidence is unavailable.",
+                                 "prompt":  "examples/worker.md",
+                                 "scope":  [
+                                               "Synthetic catalog"
+                                           ],
+                                 "non_goals":  [
+                                                   "External execution"
+                                               ],
+                                 "procedure":  [
+                                                   "Inspect the supplied example."
+                                               ],
+                                 "output_evidence":  [
+                                                         "A concise result."
+                                                     ],
+                                 "tool_permissions":  {
+                                                          "allow":  [
+                                                                        "read_entry",
+                                                                        "record_check"
+                                                                    ],
+                                                          "deny":  [
+                                                                       "write_entry"
+                                                                   ],
+                                                          "enforcement":  "Host checks names before dispatch."
+                                                      },
+                                 "runtime_tool_permissions":  {
+                                                                  "allow":  [
+                                                                                "read_entry",
+                                                                                "record_check"
+                                                                            ],
+                                                                  "deny":  [
+                                                                               "write_entry"
+                                                                           ],
+                                                                  "allow_from_capabilities":  false,
+                                                                  "host_authority":  "delegated_work_item"
+                                                              },
+                                 "qualification":  {
+                                                       "role":  "worker",
+                                                       "independent":  true,
+                                                       "source":  "synthetic fixture",
+                                                       "route":  "offline example"
+                                                   },
+                                 "enforcement":  {
+                                                     "mode":  "must",
+                                                     "hook":  "example_pre_tool",
+                                                     "on_violation":  "deny"
+                                                 },
+                                 "test":  {
+                                              "id":  "example.worker",
+                                              "assertion":  "Respect the host tool set.",
+                                              "evidence":  "Offline assertion."
+                                          }
+                             },
+                  "root":  {
+                               "description":  "Coordinate the catalog example.",
+                               "priority":  1,
+                               "runtime_hook":  "example_pre_tool",
+                               "requirements":  [
+                                                    "Stay within the example catalog."
+                                                ],
+                               "objective":  "Coordinate the catalog example.",
+                               "failure_stop_retry":  "Stop when evidence is unavailable.",
+                               "prompt":  "examples/root.md",
+                               "scope":  [
+                                             "Synthetic catalog"
+                                         ],
+                               "non_goals":  [
+                                                 "External execution"
+                                             ],
+                               "procedure":  [
+                                                 "Inspect the supplied example."
+                                             ],
+                               "output_evidence":  [
+                                                       "A concise result."
+                                                   ],
+                               "tool_permissions":  {
+                                                        "allow":  [
+                                                                      "read_entry",
+                                                                      "record_check"
+                                                                  ],
+                                                        "deny":  [
+                                                                     "write_entry"
+                                                                 ],
+                                                        "enforcement":  "Host checks names before dispatch."
+                                                    },
+                               "runtime_tool_permissions":  {
+                                                                "allow":  [
+                                                                              "read_entry",
+                                                                              "record_check"
+                                                                          ],
+                                                                "deny":  [
+                                                                             "write_entry"
+                                                                         ],
+                                                                "allow_from_capabilities":  false,
+                                                                "host_authority":  "root_main_tool_schema"
+                                                            },
+                               "qualification":  {
+                                                     "role":  "root",
+                                                     "independent":  true,
+                                                     "source":  "synthetic fixture",
+                                                     "route":  "offline example"
+                                                 },
+                               "enforcement":  {
+                                                   "mode":  "must",
+                                                   "hook":  "example_pre_tool",
+                                                   "on_violation":  "deny"
+                                               },
+                               "test":  {
+                                            "id":  "example.root",
+                                            "assertion":  "Respect the host tool set.",
+                                            "evidence":  "Offline assertion."
+                                        }
+                           }
+              },
+    "rules":  [
+                  {
+                      "id":  "catalog.read",
+                      "source_lines":  [
+                                           [
+                                               1,
+                                               1
+                                           ]
+                                       ],
+                      "roles":  [
+                                    "reviewer",
+                                    "worker",
+                                    "root"
+                                ],
+                      "priority":  1,
+                      "summary":  "Read catalog entries before summarizing.",
+                      "requirements":  [
+                                           "Read catalog entries before summarizing."
+                                       ],
+                      "enforcement":  {
+                                          "mode":  "must",
+                                          "hook":  "example_pre_tool",
+                                          "on_violation":  "deny"
+                                      },
+                      "test":  {
+                                   "id":  "test.catalog.read",
+                                   "assertion":  "Read catalog entries before summarizing.",
+                                   "evidence":  "Offline assertion."
+                               }
+                  },
+                  {
+                      "id":  "catalog.review",
+                      "source_lines":  [
+                                           [
+                                               2,
+                                               2
+                                           ]
+                                       ],
+                      "roles":  [
+                                    "reviewer"
+                                ],
+                      "priority":  1,
+                      "summary":  "Do not modify entries during review.",
+                      "requirements":  [
+                                           "Do not modify entries during review."
+                                       ],
+                      "enforcement":  {
+                                          "mode":  "must",
+                                          "hook":  "example_pre_tool",
+                                          "on_violation":  "deny"
+                                      },
+                      "test":  {
+                                   "id":  "test.catalog.review",
+                                   "assertion":  "Do not modify entries during review.",
+                                   "evidence":  "Offline assertion."
+                               }
+                  },
+                  {
+                      "id":  "catalog.result",
+                      "source_lines":  [
+                                           [
+                                               3,
+                                               3
+                                           ]
+                                       ],
+                      "roles":  [
+                                    "worker",
+                                    "root"
+                                ],
+                      "priority":  1,
+                      "summary":  "Record a concise check result.",
+                      "requirements":  [
+                                           "Record a concise check result."
+                                       ],
+                      "enforcement":  {
+                                          "mode":  "must",
+                                          "hook":  "example_pre_tool",
+                                          "on_violation":  "deny"
+                                      },
+                      "test":  {
+                                   "id":  "test.catalog.result",
+                                   "assertion":  "Record a concise check result.",
+                                   "evidence":  "Offline assertion."
+                               }
+                  }
+              ]
+}

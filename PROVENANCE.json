@@ -1,0 +1,34 @@
+{
+    "snapshot":  "Installed Alfons source, 2026-12-01",
+    "upstream":  "https://github.com/NousResearch/hermes-agent",
+    "upstream_base":  "ee2ed10ef554640ea6fdfb01c319e1a2fcd24823",
+    "sources":  {
+                    "scripts/compile_policy.py":  {
+                                                      "origin":  "scripts/compile_policy.py",
+                                                      "source_sha256":  "6b774fc03a333819334875034938239cc76715ffc170979e7022b86c03ea3b3b",
+                                                      "export_sha256":  "c2625e49274e3cfca8b1e6a7379b35d9eb1a04fcb4e2a0e7f96676626f376860"
+                                                  },
+                    "role_registry.py":  {
+                                             "origin":  "role_registry.py",
+                                             "source_sha256":  "9e4983bf9696700c83fca6d61977a4b4a599d005e6d343403887919c662d9a10",
+                                             "export_sha256":  "cf65e88da9516ba9e8f0ec0a870e382dc708214d4cfb7d141d87dcad9ae0578f"
+                                         },
+                    "runtime_permissions.py":  {
+                                                   "origin":  "runtime_permissions.py",
+                                                   "source_sha256":  "be0b56dceba3ee89ad5a2532bcdbabe90f760f50aad4654b345ce3fef4896476",
+                                                   "export_sha256":  "be0b56dceba3ee89ad5a2532bcdbabe90f760f50aad4654b345ce3fef4896476"
+                                               },
+                    "third_party/HERMES-LICENSE.txt":  {
+                                                           "origin":  "upstream LICENSE",
+                                                           "source_sha256":  "e29dfaf6905a8d396a58ea4bd84ad27057756bbd9599b5bec0971ae34d2a2118",
+                                                           "export_sha256":  "e29dfaf6905a8d396a58ea4bd84ad27057756bbd9599b5bec0971ae34d2a2118"
+                                                       }
+                },
+    "adaptations":  {
+                        "scripts/compile_policy.py":  "Only default policy filename changed to example.policy.json.",
+                        "role_registry.py":  "Default policy filename, source hash, policy ID, relative source location and bounded read length replaced with synthetic example values; parsing and resolution logic preserved.",
+                        "runtime_permissions.py":  "Byte-identical.",
+                        "third_party/HERMES-LICENSE.txt":  "Byte-identical upstream notice."
+                    },
+    "new_files":  "All policy, prompt, demo, test and documentation files are synthetic or newly authored for this export."
+}

@@ -1,0 +1,17 @@
+.gitattributes
+.gitignore
+ALLOWLIST.txt
+PROVENANCE.json
+README.md
+VALIDATION.md
+examples/demo.py
+examples/reviewer.md
+examples/root.md
+examples/worker.md
+policy/EXAMPLE_SOUL.md
+policy/example.policy.json
+role_registry.py
+runtime_permissions.py
+scripts/compile_policy.py
+tests/test_policy_compiler.py
+third_party/HERMES-LICENSE.txt

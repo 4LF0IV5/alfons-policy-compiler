@@ -1,0 +1,2 @@
+# Preserve source-derived bytes and the hash-bound synthetic SOUL across checkouts.
+* -text
